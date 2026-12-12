@@ -15,11 +15,17 @@ export const Route = createFileRoute("/projects/$id")({
     if (!UUID_RE.test(params.id)) throw notFound();
     const data = await context.queryClient.ensureQueryData(projectDetailQuery(params.id));
     if (!data.project) throw notFound();
-    return { titleEn: data.project.title_en, descEn: data.project.desc_en, cover: data.project.cover_url };
+    return {
+      titleEn: data.project.title_en,
+      descEn: data.project.desc_en,
+      cover: data.project.cover_url,
+    };
   },
   head: ({ loaderData }) => {
-    const title = loaderData ? `${loaderData.titleEn} | Ghazaleh Fathi` : "Project | Ghazaleh Fathi";
-    const description = loaderData?.descEn || "Flutter project case study by Ghazaleh Fathi.";
+    const title = loaderData
+      ? `${loaderData.titleEn} | Ghazaleh Fathi`
+      : "Project | Ghazaleh Fathi";
+    const description = loaderData?.descEn || "Project case study by Ghazaleh Fathi.";
     const meta = [
       { title },
       { name: "description", content: description },
@@ -43,7 +49,9 @@ function ProjectNotFound() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <div className="panel max-w-md p-10 text-center">
         <h1 className="text-xl font-bold">پروژه پیدا نشد</h1>
-        <p className="mt-2 text-sm text-muted-foreground">این پروژه حذف شده یا هنوز منتشر نشده است.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          این پروژه حذف شده یا هنوز منتشر نشده است.
+        </p>
         <Link
           to="/"
           hash="works"
@@ -71,7 +79,7 @@ function ProjectDetail() {
 
   return (
     <div className="flex min-h-screen justify-center p-4 pb-20 md:p-8">
-      <div className="w-full max-w-5xl space-y-6">
+      <div className="w-full space-y-6">
         <header className="glass-bar sticky top-4 z-50 flex items-center justify-between rounded-full px-4 py-3 md:px-5">
           <div className="flex items-center gap-2">
             <Link
@@ -80,7 +88,9 @@ function ProjectDetail() {
               className="group flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90"
             >
               <ArrowLeft className="h-3.5 w-3.5 rotate-180 sm:rotate-0" />
-              <span className="hidden sm:inline">{isFa ? "بازگشت به نمونه‌کارها" : "Back to Works"}</span>
+              <span className="hidden sm:inline">
+                {isFa ? "بازگشت به نمونه‌کارها" : "Back to Works"}
+              </span>
             </Link>
           </div>
           <div className="flex items-center gap-3">
@@ -105,16 +115,13 @@ function ProjectDetail() {
                   {t(p.tag_fa, p.tag_en)}
                 </span>
               )}
-              {p.tech && (
-                <span className="rounded-full bg-secondary px-3 py-1 font-mono text-xs text-subtle-foreground" dir="ltr">
-                  {p.tech}
-                </span>
-              )}
               <span className="rounded-full bg-info-soft px-3 py-1 text-xs font-semibold text-info-strong">
                 {isFa ? cat.fa : cat.en}
               </span>
             </div>
-            <h1 className="text-2xl font-black leading-snug text-foreground md:text-4xl md:leading-tight">{title}</h1>
+            <h1 className="text-2xl font-black leading-snug text-foreground md:text-4xl md:leading-tight">
+              {title}
+            </h1>
             <p className="max-w-4xl whitespace-pre-line text-xs leading-relaxed text-subtle-foreground md:text-sm md:leading-loose">
               {t(p.desc_fa, p.desc_en)}
             </p>
@@ -122,7 +129,11 @@ function ProjectDetail() {
 
           {p.cover_url && (
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm">
-              <img src={p.cover_url} alt={title} className="h-full w-full object-contain bg-secondary" />
+              <img
+                src={p.cover_url}
+                alt={title}
+                className="h-full w-full object-contain bg-secondary"
+              />
             </div>
           )}
 
@@ -133,14 +144,19 @@ function ProjectDetail() {
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
-            <InfoTile icon="📱" iconClass="bg-code-soft" label={isFa ? "نوع پروژه" : "Project Type"}>
+            <InfoTile
+              icon="📱"
+              iconClass="bg-code-soft"
+              label={isFa ? "نوع پروژه" : "Project Type"}
+            >
               {isFa ? cat.fa : cat.en}
             </InfoTile>
-            <InfoTile icon="🛠️" iconClass="bg-info-soft" label={isFa ? "تکنولوژی‌ها" : "Technologies"}>
-              <span dir="ltr">{p.tech || "Flutter"}</span>
-            </InfoTile>
             {p.link_url && (
-              <InfoTile icon="🔗" iconClass="bg-success-soft" label={isFa ? "لینک فیگما" : "Figma Link"}>
+              <InfoTile
+                icon="🔗"
+                iconClass="bg-success-soft"
+                label={isFa ? "لینک فیگما" : "Figma Link"}
+              >
                 <a
                   href={p.link_url}
                   target="_blank"
@@ -153,7 +169,11 @@ function ProjectDetail() {
               </InfoTile>
             )}
             {p.release_url && (
-              <InfoTile icon="🚀" iconClass="bg-info-soft" label={isFa ? "لینک انتشار اپ" : "App Release Link"}>
+              <InfoTile
+                icon="🚀"
+                iconClass="bg-info-soft"
+                label={isFa ? "لینک انتشار اپ" : "App Release Link"}
+              >
                 <a
                   href={p.release_url}
                   target="_blank"
@@ -171,8 +191,12 @@ function ProjectDetail() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {t(p.features_fa, p.features_en) && (
                 <div className="space-y-2 rounded-3xl border border-info-muted bg-info-soft p-6">
-                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-info-muted text-sm">⚡</div>
-                  <h3 className="text-sm font-bold text-foreground">{isFa ? "ویژگی‌های کلیدی" : "Key Features"}</h3>
+                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-info-muted text-sm">
+                    ⚡
+                  </div>
+                  <h3 className="text-sm font-bold text-foreground">
+                    {isFa ? "ویژگی‌های کلیدی" : "Key Features"}
+                  </h3>
                   <p className="whitespace-pre-line text-xs leading-relaxed text-subtle-foreground">
                     {t(p.features_fa, p.features_en)}
                   </p>
@@ -180,7 +204,9 @@ function ProjectDetail() {
               )}
               {t(p.implementation_fa, p.implementation_en) && (
                 <div className="space-y-2 rounded-3xl border border-success-soft bg-success-soft/50 p-6">
-                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-success-soft text-sm">💡</div>
+                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-success-soft text-sm">
+                    💡
+                  </div>
                   <h3 className="text-sm font-bold text-foreground">
                     {isFa ? "پیاده‌سازی و ساختار" : "Implementation & Structure"}
                   </h3>
@@ -195,7 +221,9 @@ function ProjectDetail() {
           {gallery.length > 0 && current && (
             <div className="space-y-4 border-t border-secondary pt-4">
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-foreground">{isFa ? "گالری تصاویر پروژه" : "Project Gallery"}</h3>
+                <h3 className="text-base font-bold text-foreground">
+                  {isFa ? "گالری تصاویر پروژه" : "Project Gallery"}
+                </h3>
                 {t(p.gallery_desc_fa, p.gallery_desc_en) && (
                   <p className="whitespace-pre-line text-xs leading-relaxed text-subtle-foreground">
                     {t(p.gallery_desc_fa, p.gallery_desc_en)}
@@ -235,7 +263,9 @@ function ProjectDetail() {
           {extra.length > 0 && (
             <div className="space-y-4 border-t border-secondary pt-6">
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-foreground">{isFa ? "تصاویر تکمیلی" : "Additional Screens"}</h3>
+                <h3 className="text-base font-bold text-foreground">
+                  {isFa ? "تصاویر تکمیلی" : "Additional Screens"}
+                </h3>
                 {t(p.extra_desc_fa, p.extra_desc_en) && (
                   <p className="whitespace-pre-line text-xs leading-relaxed text-subtle-foreground">
                     {t(p.extra_desc_fa, p.extra_desc_en)}
@@ -248,7 +278,11 @@ function ProjectDetail() {
                     key={img.id}
                     className="w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-secondary shadow-sm"
                   >
-                    <img src={img.url} alt={t(img.caption_fa, img.caption_en) || title} className="h-auto w-full object-cover" />
+                    <img
+                      src={img.url}
+                      alt={t(img.caption_fa, img.caption_en) || title}
+                      className="h-auto w-full object-cover"
+                    />
                   </figure>
                 ))}
               </div>
@@ -284,12 +318,19 @@ function InfoTile({
 }) {
   return (
     <div className="tile flex items-start gap-3.5 rounded-2xl p-4 transition-all hover:border-border md:p-5">
-      <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg", iconClass)}>
+      <div
+        className={cn(
+          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg",
+          iconClass,
+        )}
+      >
         {icon}
       </div>
       <div>
         <span className="mb-0.5 block text-[11px] font-semibold text-subtle">{label}</span>
-        <strong className="block text-xs font-bold leading-snug text-foreground md:text-sm">{children}</strong>
+        <strong className="block text-xs font-bold leading-snug text-foreground md:text-sm">
+          {children}
+        </strong>
       </div>
     </div>
   );

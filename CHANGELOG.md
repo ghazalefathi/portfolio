@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-12
+
+- Simplify the hero card: start-aligned headline and intro, remove the fan of project preview cards and the "این منم" corner cutout, and reduce the side padding so the card matches the rest of the site.
+- Make the home page and project detail containers full width (drop the `max-w-5xl` cap) so large screens no longer show large empty margins on both sides.
+- Redesign the public projects section as minimal image cards (cover + tag pill + title + arrow) and drop descriptions and technology labels from the cards.
+- Remove Flutter/Dart references from the public projects UI, including the project detail page's tech pill, Technologies tile, and meta description fallback.
+- Rework the skills section into a simple three-column list of pill chips with a brand dot per group, replacing the emoji icon tiles.
+- Add scroll-reveal animations (`useReveal` hook + `.reveal`/`.reveal-in` styles) with staggered timing for project cards and skill groups, respecting `prefers-reduced-motion`.
+- Replace the blank white page shown while the site loads with an animated loading screen: a branded first-paint loader in `index.html` and a router `pendingComponent` for route navigation.
+
 ## 2026-10-30
 
 - Fix the admin page freezing when focusing an input by rendering the application inside the document body instead of nesting a second HTML document.

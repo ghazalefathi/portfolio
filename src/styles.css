@@ -198,3 +198,40 @@
     box-shadow: 0 0 0 3px oklch(0.205 0 0 / 0.08);
   }
 }
+
+/* Figma-canvas style dotted surface for the hero card */
+@utility canvas-dots {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(oklch(0.205 0 0 / 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+/* Display face for latin/emphasized words inside the hero headline */
+@utility display-latin {
+  font-family: "Syne", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Scroll reveal: gentle fade + rise, applied together with `reveal-in` */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.25s ease;
+}
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
